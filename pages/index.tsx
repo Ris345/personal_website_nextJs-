@@ -9,10 +9,7 @@ import Image from "next/image"
 import Link from "next/link"
 import profilePic from "../public/images/profile.jpg"
 import talks from "../data/speaking"
-import projects from "../data/projects"
-import { certifications, badges } from "../data/credentials"
 import * as card from "../styles/cards.css"
-import { formatDate } from "../lib/formatDate"
 import { getAllPostMeta, type PostMeta } from "../lib/posts"
 
 /** How many of the latest posts the homepage teases. */
@@ -85,19 +82,16 @@ export default function Home({ posts }: HomeProps) {
           />
           <div>
             <p className={card.intro}>I share my expertise in AI and software development through speaking engagements and workshops.</p>
-            <ul className={card.grid["pair"]}>
+            <ul className={blogStyle.homeList}>
               {talks.map((talk) => (
-                <li key={talk.title}>
+                <li className={blogStyle.homeListItem} key={talk.title}>
                   <a
-                    className={card.cardLink}
+                    className={blogStyle.homeListTitle}
                     href={talk.link}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className={card.eyebrow}>{talk.host}</span>
-                    <h3 className={card.title}>{talk.title}</h3>
-                    <p className={card.body}>{talk.description}</p>
-                    <span className={card.action}>{talk.action} ↗</span>
+                    <strong>{talk.title}</strong>
                   </a>
                 </li>
               ))}
@@ -106,44 +100,6 @@ export default function Home({ posts }: HomeProps) {
         </article>
       </section>
 
-      <section className={style.section} id="projects" aria-label="Projects">
-        <div className={style.sectionInner["leftAlign"]}>
-          <SectionTitle
-            number="02."
-            title="Projects"
-            align="left"
-            subtitle=""
-          />
-          
-          <ul className={card.grid["pair"]}>
-            {projects.map((project) => (
-              <li key={project.name}>
-                <div className={card.card}>
-                  <h3 className={card.title}>{project.name}</h3>
-                  <p className={card.body}>{project.description}</p>
-                  <ul className={card.tagRow}>
-                    {project.tags.map((t) => (
-                      <li className={card.tag} key={t}>
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    className={card.action}
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View Repository ↗
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-        </div>
-      </section>
-      
       {/* <section className={style.section} id="music" aria-label="Music">
         <div className={style.sectionInner["leftAlign"]}>
           <SectionTitle
@@ -175,59 +131,10 @@ export default function Home({ posts }: HomeProps) {
           </article>
         </div>
       </section> */}
-      <section className={style.section} id="certifications" aria-label="Certifications and Badges">
-  <div className={style.sectionInner["leftAlign"]}>
-    <SectionTitle
-      number="03."
-      title="Certifications"
-      align="left"
-      subtitle=""
-    />
-    <div style={{ width: "100%" }}>
-      <p className={card.groupLabel}>Certifications</p>
-      <ul className={card.grid["pair"]}>
-        {certifications.map((item) => (
-          <li key={item.name}>
-            <a
-              className={card.cardLink}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className={card.eyebrow}>{item.issuer}</span>
-              <h3 className={card.title}>{item.name}</h3>
-              <span className={card.action}>Verify ↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <p className={card.groupLabel}>Badges</p>
-      <ul className={card.grid["pair"]}>
-        {badges.map((item) => (
-          <li key={item.name}>
-            <a
-              className={card.cardLink}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className={card.eyebrow}>{item.issuer}</span>
-              <h3 className={card.title}>{item.name}</h3>
-              <span className={card.action}>Verify ↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-</section>
-
-
-      <section className={style.section} id="blog" aria-label="Blog">
+<section className={style.section} id="blog" aria-label="Blog">
         <div className={style.sectionInner["leftAlign"]}>
           <SectionTitle
-            number="04."
+            number="02."
             title="Blog"
             align="left"
             subtitle=""
@@ -240,32 +147,18 @@ export default function Home({ posts }: HomeProps) {
             {posts.length === 0 ? (
               <p className={blogStyle.empty}>Coming soon</p>
             ) : (
-              <>
-                <ul className={blogStyle.homeList}>
-                  {posts.map((post) => (
-                    <li className={blogStyle.homeListItem} key={post.slug}>
-                      <span className={blogStyle.homeListDate}>
-                        <time dateTime={post.date}>
-                          {formatDate(post.date)}
-                        </time>
-                        {" · "}
-                        {post.readingTime} min read
-                      </span>
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className={blogStyle.homeListTitle}
-                      >
-                        <strong>{post.title}</strong>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <p>
-                  <Link href="/blog" className={blogStyle.feedLink}>
-                    Read all posts →
-                  </Link>
-                </p>
-              </>
+              <ul className={blogStyle.homeList}>
+                {posts.map((post) => (
+                  <li className={blogStyle.homeListItem} key={post.slug}>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className={blogStyle.homeListTitle}
+                    >
+                      <strong>{post.title}</strong>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </article>
         </div>
@@ -278,7 +171,7 @@ export default function Home({ posts }: HomeProps) {
       >
         <div className={style.sectionInner["centerAlign"]}>
           <SectionTitle
-            number="05."
+            number="03."
             title="Coffee Chat"
             align="center"
           />

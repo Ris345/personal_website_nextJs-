@@ -10,18 +10,8 @@
     "label": "Events"
   },
   {
-    "href": "/#projects",
-    "prefix": "02.",
-    "label": "Projects"
-  },
-  {
-    "href": "/#certifications",
-    "prefix": "03.",
-    "label": "Certifications"
-  },
-  {
     "href": "/#blog",
-    "prefix": "04.",
+    "prefix": "02.",
     "label": "Blog"
   }
 ]

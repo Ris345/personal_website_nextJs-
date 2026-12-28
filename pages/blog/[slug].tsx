@@ -1,6 +1,5 @@
 import type { GetStaticPaths, GetStaticProps } from "next"
 import Head from "next/head"
-import Link from "next/link"
 import { NextSeo } from "next-seo"
 
 import * as style from "../../styles/blog.css"
@@ -82,10 +81,6 @@ export default function BlogPost({ post }: BlogPostProps) {
       </Head>
 
       <div className={style.page}>
-        <Link href="/blog" className={style.backLink}>
-          ← All posts
-        </Link>
-
         <article>
           <div className={style.meta}>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
