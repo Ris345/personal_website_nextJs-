@@ -20,27 +20,50 @@ export default function BlogPost({ post }: BlogPostProps) {
 
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description,
-    datePublished: post.date,
-    dateModified: post.date,
-    // Points at the canonical copy when the post ran elsewhere first, so the
-    // syndicated version doesn't compete with it in search.
-    mainEntityOfPage: { "@type": "WebPage", "@id": post.canonicalUrl ?? url },
-    url,
-    image: OG_IMAGE,
-    keywords: post.tags.join(", "),
-    author: {
-      "@type": "Person",
-      name: "Rishav Acharya",
-      url: `${SITE_URL}/`,
-    },
-    publisher: {
-      "@type": "Person",
-      name: "Rishav Acharya",
-      url: `${SITE_URL}/`,
-    },
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description,
+        datePublished: post.date,
+        dateModified: post.date,
+        inLanguage: "en-US",
+        // Points at the canonical copy when the post ran elsewhere first, so
+        // the syndicated version doesn't compete with it in search.
+        mainEntityOfPage: { "@type": "WebPage", "@id": post.canonicalUrl ?? url },
+        url,
+        image: OG_IMAGE,
+        keywords: post.tags.join(", "),
+        // Reference the same Person entity declared in components/Seo/Seo.tsx
+        // instead of inlining a fresh Person — every post then reinforces one
+        // unified Rishav Acharya entity in Google's index.
+        author: { "@id": `${SITE_URL}/#person` },
+        publisher: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${SITE_URL}/blog`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: url,
+          },
+        ],
+      },
+    ],
   }
 
   return (

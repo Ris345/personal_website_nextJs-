@@ -164,39 +164,6 @@ export default function Home({ posts }: HomeProps) {
         </div>
       </section>
 
-      <section
-        className={style.section}
-        aria-label="Contact"
-        style={{ paddingTop: 0 }}
-      >
-        <div className={style.sectionInner["centerAlign"]}>
-          <SectionTitle
-            number="03."
-            title="Coffee Chat"
-            align="center"
-          />
-          <div className={style.pillText}>
-            We can chat virtually if that's more convenient.
-          </div>
-          <div className={style.pillText}>
-            Or let's meet in person to brainstorm ideas together.
-          </div>
-          <div className={style.pillText}>
-            Got a project in mind? I'd love to collaborate!
-          </div>
-
-          <div className={style.pillsContainer}>
-            <CallToAction
-              text="Contact"
-              link="https://calendly.com/rishavacharya"
-              type="blue_big"
-              style={{ marginLeft: "1.5rem" }}
-              mode="link"
-              openInNewTab={true}
-            />
-          </div>
-        </div>
-      </section>
     </>
   )
 }
